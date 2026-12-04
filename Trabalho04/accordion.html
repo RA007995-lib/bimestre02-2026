@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Accordion FAQ</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="container">
+        <h1>Perguntas Frequentes</h1>
+
+        <button class="accordion">O que é HTML?</button>
+        <div class="panel">
+            <p>HTML é a linguagem usada para estruturar páginas da web.</p>
+        </div>
+
+        <button class="accordion">O que é CSS?</button>
+        <div class="panel">
+            <p>CSS é utilizado para estilizar páginas web.</p>
+        </div>
+
+        <button class="accordion">O que é JavaScript?</button>
+        <div class="panel">
+            <p>JavaScript adiciona interatividade e dinamismo aos sites.</p>
+        </div>
+    </div>
+
+    <script>
+        const acordeoes = document.querySelectorAll(".accordion");
+
+        acordeoes.forEach(item => {
+            item.addEventListener("click", () => {
+                item.classList.toggle("ativo");
+
+                const painel = item.nextElementSibling;
+
+                if (painel.style.display === "block") {
+                    painel.style.display = "none";
+                } else {
+                    painel.style.display = "block";
+                }
+            });
+        });
+    </script>
+
+</body>
+</html>
